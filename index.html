@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2e8b67" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Jade Buffet" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>Hong Kong Jade Buffet | Plattsburgh, NY</title>
+  <style>
+    :root {
+      --bg: #0f1210;
+      --surface: #181d1a;
+      --surface-2: #212824;
+      --text: #f3efe6;
+      --muted: #b8b1a2;
+      --jade: #2e8b67;
+      --jade-bright: #3fb084;
+      --amber: #d99b38;
+      --border: rgba(243, 239, 230, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 18, 16, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
+      color: var(--amber);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .nav-btn.active,
+    .nav-btn:hover {
+      background: var(--jade);
+      border-color: var(--jade-bright);
+      color: #ffffff;
+    }
+
+    .install-btn {
+      background: var(--amber);
+      color: #14120e;
+      font-weight: 700;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(46, 139, 103, 0.22), rgba(217, 155, 56, 0.14));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 24px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 18px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--amber);
+      color: #14120e;
+      font-weight: 700;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      font-weight: 600;
+      color: var(--amber);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .bag-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-top: 24px;
+    }
+
+    .bag-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .small-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .points-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .points-num {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--amber);
+    }
+
+    form.profile-form {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      max-width: 520px;
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 0.92rem;
+    }
+
+    input, select {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+    }
+
+    .status-note {
+      color: var(--jade-bright);
+      font-size: 0.9rem;
+      min-height: 1.2em;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-wrap">
+      <a href="#home" class="brand" data-nav="home">Hong Kong Jade Buffet</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn active" data-nav="home">Home</button>
+        <button type="button" class="nav-btn" data-nav="menu">Menu &amp; Bag (<span id="bag-count">0</span>)</button>
+        <button type="button" class="nav-btn" data-nav="rewards">Rewards</button>
+        <button type="button" class="nav-btn" data-nav="profile">My Jade</button>
+        <button type="button" class="install-btn" id="install-app-btn">Install App</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="section active">
+      <div class="hero">
+        <h1>Fresh Buffet &amp; Takeout Favorites in Plattsburgh</h1>
+        <p>
+          Explore signature dishes, build a takeout bag, earn Jade Rewards points on every order,
+          save your member preferences, and install the Jade Buffet app right to your phone screen.
+        </p>
+        <div class="cta-row">
+          <button type="button" class="btn-primary" data-nav="menu">Browse Full Menu</button>
+          <button type="button" class="btn-secondary" data-nav="rewards">View Rewards</button>
+          <button type="button" class="btn-secondary" data-nav="profile">Open My Jade</button>
+          <button type="button" class="btn-secondary" id="hero-install-btn">Get Phone App Icon</button>
+        </div>
+        <p class="status-note" id="install-status"></p>
+      </div>
+
+      <h2>Featured Picks</h2>
+      <div id="featured-grid" class="grid"></div>
+    </section>
+
+    <section id="menu" class="section">
+      <h2>Full Menu</h2>
+      <div class="filters" id="category-filters"></div>
+      <div id="menu-grid" class="grid"></div>
+
+      <div class="bag-box">
+        <h3>Takeout Bag</h3>
+        <div id="bag-items" class="muted">Your bag is empty. Add dishes from the menu above.</div>
+        <div class="price-row">
+          <span>Estimated Total</span>
+          <span id="bag-total">$0.00</span>
+        </div>
+        <div class="cta-row" style="margin-top: 14px;">
+          <button type="button" class="btn-primary" id="place-order-btn">Log Order &amp; Earn Points</button>
+          <button type="button" class="btn-secondary" id="clear-bag-btn">Clear Bag</button>
+        </div>
+        <p class="status-note" id="bag-status"></p>
+      </div>
+    </section>
+
+    <section id="rewards" class="section">
+      <div class="points-banner">
+        <div>
+          <div class="muted">Current Jade Points Balance</div>
+          <div class="points-num" id="points-display">120 pts</div>
+        </div>
+        <button type="button" class="small-btn" id="add-demo-points-btn">+25 Check-In Points</button>
+      </div>
+
+      <h2>Redeemable Vouchers</h2>
+      <div id="vouchers-grid" class="grid"></div>
+      <p class="status-note" id="rewards-status"></p>
+    </section>
+
+    <section id="profile" class="section">
+      <h2>My Jade Member Profile</h2>
+      <form class="profile-form" id="profile-form">
+        <label>
+          Member Name
+          <input type="text" id="member-name" placeholder="Enter your name" />
+        </label>
+        <label>
+          Spice Preference
+          <select id="member-spice">
+            <option value="Mild">Mild</option>
+            <option value="Medium">Medium</option>
+            <option value="Spicy">Spicy</option>
+          </select>
+        </label>
+        <label>
+          Preferred Pickup Note
+          <input type="text" id="member-note" placeholder="Extra soy sauce, utensils, etc." />
+        </label>
+        <div class="cta-row">
+          <button type="submit" class="btn-primary">Save Profile</button>
+        </div>
+        <p class="status-note" id="profile-status"></p>
+      </form>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "jade_buffet_state_v1";
+
+    const MENU_ITEMS = [
+      { id: "sesame-chicken", name: "Crispy Sesame Chicken", category: "Entrees", price: 13.95, featured: true, desc: "Lightly battered chicken tossed in savory sesame glaze." },
+      { id: "beef-broccoli", name: "Beef &amp; Broccoli", category: "Entrees", price: 14.50, featured: true, desc: "Tender sliced beef and crisp broccoli florets in garlic sauce." },
+      { id: "lo-mein", name: "House Lo Mein", category: "Noodles &amp; Rice", price: 11.75, featured: true, desc: "Wok-tossed egg noodles with vegetables and savory soy seasoning." },
+      { id: "fried-rice", name: "Jade Fried Rice", category: "Noodles &amp; Rice", price: 10.50, featured: false, desc: "Steamed rice stir-fried with egg, scallions, and house seasoning." },
+      { id: "crab-rangoon", name: "Crab Rangoon (6 pc)", category: "Appetizers", price: 7.95, featured: true, desc: "Crisp wonton shells filled with seasoned cream cheese and crab." },
+      { id: "spring-rolls", name: "Vegetable Spring Rolls (4 pc)", category: "Appetizers", price: 6.95, featured: false, desc: "Golden fried rolls stuffed with shredded cabbage and carrots." }
+    ];
+
+    const VOUCHERS = [
+      { id: "v-app", title: "Free Appetizer Voucher", cost: 100, desc: "Redeem for one standard appetizer on your next takeout order." },
+      { id: "v-entree", title: "$5 Off Entree Combo", cost: 200, desc: "Take $5 off an entree or family takeout bundle." }
+    ];
+
+    const defaultState = {
+      activeTab: "home",
+      category: "All",
+      bag: [],
+      points: 120,
+      profile: {
+        name: "",
+        spice: "Medium",
+        note: ""
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(defaultState);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(defaultState),
+          ...parsed,
+          profile: {
+            ...defaultState.profile,
+            ...(parsed.profile || {})
+          },
+          bag: Array.isArray(parsed.bag) ? parsed.bag : []
+        };
+      } catch {
+        return structuredClone(defaultState);
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch {
+        // Ignore storage quota errors
+      }
+    }
+
+    function switchSection(sectionId) {
+      const validIds = ["home", "menu", "rewards", "profile"];
+      const target = validIds.includes(sectionId) ? sectionId : "home";
+      state.activeTab = target;
+      saveState();
+
+      document.querySelectorAll(".section").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === target);
+      });
+
+      document.querySelectorAll("[data-nav]").forEach((el) => {
+        if (el.tagName === "BUTTON") {
+          el.classList.toggle("active", el.dataset.nav === target);
+        }
+      });
+    }
+
+    function addToBag(itemId) {
+      const item = MENU_ITEMS.find((m) => m.id === itemId);
+      if (!item) return;
+      const existing = state.bag.find((b) => b.id === itemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.bag.push({ id: item.id, name: item.name, price: item.price, qty: 1 });
+      }
+      saveState();
+      renderBag();
+      document.getElementById("bag-status").textContent = `Added ${item.name} to your takeout bag.`;
+    }
+
+    function changeQty(itemId, delta) {
+      const idx = state.bag.findIndex((b) => b.id === itemId);
+      if (idx === -1) return;
+      state.bag[idx].qty += delta;
+      if (state.bag[idx].qty <= 0) {
+        state.bag.splice(idx, 1);
+      }
+      saveState();
+      renderBag();
+    }
+
+    function renderCard(item) {
+      return `
+        <article class="card">
+          <div>
+            <h3>${item.name}</h3>
+            <p class="muted">${item.desc}</p>
+          </div>
+          <div>
+            <div class="price-row">
+              <span>${item.category}</span>
+              <span>$${item.price.toFixed(2)}</span>
+            </div>
+            <button type="button" class="btn-primary" style="width: 100%; margin-top: 10px;" data-add-item="${item.id}">
+              Add to Bag
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFeatured() {
+      const grid = document.getElementById("featured-grid");
+      grid.innerHTML = MENU_ITEMS.filter((i) => i.featured).map(renderCard).join("");
+    }
+
+    function renderFilters() {
+      const categories = ["All", "Appetizers", "Entrees", "Noodles & Rice"];
+      const container = document.getElementById("category-filters");
+      container.innerHTML = categories
+        .map(
+          (cat) => `
+            <button type="button" class="small-btn ${state.category === cat ? "nav-btn active" : ""}" data-category="${cat}">
+              ${cat}
+            </button>
+          `
+        )
+        .join("");
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menu-grid");
+      const list =
+        state.category === "All"
+          ? MENU_ITEMS
+          : MENU_ITEMS.filter((item) => item.category === state.category);
+      grid.innerHTML = list.map(renderCard).join("");
+    }
+
+    function renderBag() {
+      const bagEl = document.getElementById("bag-items");
+      const totalEl = document.getElementById("bag-total");
+      const countEl = document.getElementById("bag-count");
+
+      const totalCount = state.bag.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = state.bag.reduce((sum, item) => sum + item.qty * item.price, 0);
+
+      countEl.textContent = String(totalCount);
+      totalEl.textContent = `$${totalPrice.toFixed(2)}`;
+
+      if (state.bag.length === 0) {
+        bagEl.innerHTML = `<p class="muted">Your bag is empty. Add dishes from the menu above.</p>`;
+        return;
+      }
+
+      bagEl.innerHTML = state.bag
+        .map(
+          (item) => `
+            <div class="bag-item">
+              <div>
+                <strong>${item.name}</strong>
+                <div class="muted">$${item.price.toFixed(2)} each</div>
+              </div>
+              <div class="cta-row">
+                <button type="button" class="small-btn" data-qty="${item.id}" data-delta="-1">-</button>
+                <span>${item.qty}</span>
+                <button type="button" class="small-btn" data-qty="${item.id}" data-delta="1">+</button>
+              </div>
+            </div>
+          `
+        )
+        .join("");
+    }
+
+    function renderRewards() {
+      document.getElementById("points-display").textContent = `${state.points} pts`;
+      const grid = document.getElementById("vouchers-grid");
+      grid.innerHTML = VOUCHERS.map(
+        (v) => `
+          <article class="card">
+            <div>
+              <h3>${v.title}</h3>
+              <p class="muted">${v.desc}</p>
+            </div>
+            <div>
+              <div class="price-row">
+                <span>Required</span>
+                <span>${v.cost} pts</span>
+              </div>
+              <button type="button" class="btn-secondary" style="width: 100%; margin-top: 10px;" data-redeem="${v.id}">
+                Redeem Voucher
+              </button>
+            </div>
+          </article>
+        `
+      ).join("");
+    }
+
+    function renderProfile() {
+      document.getElementById("member-name").value = state.profile.name || "";
+      document.getElementById("member-spice").value = state.profile.spice || "Medium";
+      document.getElementById("member-note").value = state.profile.note || "";
+    }
+
+    let deferredInstallPrompt = null;
+
+    function triggerInstallFlow() {
+      const statusEl = document.getElementById("install-status");
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        deferredInstallPrompt.userChoice.then((choice) => {
+          statusEl.textContent =
+            choice.outcome === "accepted"
+              ? "Jade Buffet app install started!"
+              : "Install prompt dismissed.";
+          deferredInstallPrompt = null;
+        });
+        return;
+      }
+      statusEl.textContent =
+        "To add the app icon to a phone: open the hosted site over HTTPS in Chrome/Safari and choose Add to Home Screen / Install App (requires manifest.json, sw.js, and icon PNGs in the folder).";
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+    });
+
+    if ("serviceWorker" in navigator && window.location.protocol !== "file:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {
+          // Service worker requires serving over HTTP/HTTPS
+        });
+      });
+    }
+
+    document.addEventListener("click", (event) => {
+      const navTarget = event.target.closest("[data-nav]");
+      if (navTarget) {
+        event.preventDefault();
+        switchSection(navTarget.dataset.nav);
+        return;
+      }
+
+      if (event.target.closest("#install-app-btn") || event.target.closest("#hero-install-btn")) {
+        triggerInstallFlow();
+        return;
+      }
+
+      const addBtn = event.target.closest("[data-add-item]");
+      if (addBtn) {
+        addToBag(addBtn.dataset.addItem);
+        return;
+      }
+
+      const catBtn = event.target.closest("[data-category]");
+      if (catBtn) {
+        state.category = catBtn.dataset.category;
+        saveState();
+        renderFilters();
+        renderMenu();
+        return;
+      }
+
+      const qtyBtn = event.target.closest("[data-qty]");
+      if (qtyBtn) {
+        changeQty(qtyBtn.dataset.qty, Number(qtyBtn.dataset.delta));
+        return;
+      }
+
+      const redeemBtn = event.target.closest("[data-redeem]");
+      if (redeemBtn) {
+        const voucher = VOUCHERS.find((v) => v.id === redeemBtn.dataset.redeem);
+        const statusEl = document.getElementById("rewards-status");
+        if (!voucher) return;
+        if (state.points < voucher.cost) {
+          statusEl.textContent = `Need ${voucher.cost - state.points} more points for ${voucher.title}.`;
+          return;
+        }
+        state.points -= voucher.cost;
+        saveState();
+        renderRewards();
+        statusEl.textContent = `Redeemed ${voucher.title}. Remaining balance: ${state.points} pts.`;
+      }
+    });
+
+    document.getElementById("clear-bag-btn").addEventListener("click", () => {
+      state.bag = [];
+      saveState();
+      renderBag();
+      document.getElementById("bag-status").textContent = "Cleared takeout bag.";
+    });
+
+    document.getElementById("place-order-btn").addEventListener("click", () => {
+      const statusEl = document.getElementById("bag-status");
+      const totalPrice = state.bag.reduce((sum, item) => sum + item.qty * item.price, 0);
+      if (totalPrice <= 0) {
+        statusEl.textContent = "Add at least one item to your bag first.";
+        return;
+      }
+      const earned = Math.max(10, Math.round(totalPrice * 5));
+      state.points += earned;
+      state.bag = [];
+      saveState();
+      renderBag();
+      renderRewards();
+      statusEl.textContent = `Order logged! You earned ${earned} Jade Points.`;
+    });
+
+    document.getElementById("add-demo-points-btn").addEventListener("click", () => {
+      state.points += 25;
+      saveState();
+      renderRewards();
+      document.getElementById("rewards-status").textContent = "Added 25 check-in points.";
+    });
+
+    document.getElementById("profile-form").addEventListener("submit", (event) => {
+      event.preventDefault();
+      state.profile = {
+        name: document.getElementById("member-name").value.trim(),
+        spice: document.getElementById("member-spice").value,
+        note: document.getElementById("member-note").value.trim()
+      };
+      saveState();
+      document.getElementById("profile-status").textContent = "Saved member profile to browser storage.";
+    });
+
+    renderFeatured();
+    renderFilters();
+    renderMenu();
+    renderBag();
+    renderRewards();
+    renderProfile();
+    switchSection(state.activeTab);
+  </script>
+</body>
+</html>
