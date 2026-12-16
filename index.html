@@ -600,16 +600,17 @@
       if (deferredInstallPrompt) {
         deferredInstallPrompt.prompt();
         deferredInstallPrompt.userChoice.then((choice) => {
-          statusEl.textContent =
-            choice.outcome === "accepted"
-              ? "Jade Buffet app install started!"
-              : "Install prompt dismissed.";
+          if (statusEl) {
+            statusEl.textContent =
+              choice.outcome === "accepted"
+                ? "Jade Buffet app install started!"
+                : "Install prompt dismissed.";
+          }
           deferredInstallPrompt = null;
         });
         return;
       }
-      statusEl.textContent =
-        "To add the app icon to a phone: open the hosted site over HTTPS in Chrome/Safari and choose Add to Home Screen / Install App (requires manifest.json, sw.js, and icon PNGs in the folder).";
+      alert("Tap Chrome's 3-dot menu at the top right and select 'Install app' or 'Add to Home screen'.");
     }
 
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -724,30 +725,6 @@
     renderProfile();
     switchSection(state.activeTab);
   </script>
-  <script>
-  let deferredInstallPrompt = null;
-  const installBtn = document.getElementById("installBtn");
-
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js");
-  }
-
-  window.addEventListener("beforeinstallprompt", (event) => {
-    event.preventDefault();
-    deferredInstallPrompt = event;
-  });
-
-  if (installBtn) {
-    installBtn.addEventListener("click", async () => {
-      if (!deferredInstallPrompt) {
-        alert("Open browser menu and tap Install app or Add to Home Screen.");
-        return;
-      }
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-    });
-  }
-</script>
+ 
 </body>
 </html>
