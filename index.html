@@ -724,5 +724,30 @@
     renderProfile();
     switchSection(state.activeTab);
   </script>
+  <script>
+  let deferredInstallPrompt = null;
+  const installBtn = document.getElementById("installBtn");
+
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js");
+  }
+
+  window.addEventListener("beforeinstallprompt", (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+  });
+
+  if (installBtn) {
+    installBtn.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) {
+        alert("Open browser menu and tap Install app or Add to Home Screen.");
+        return;
+      }
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice;
+      deferredInstallPrompt = null;
+    });
+  }
+</script>
 </body>
 </html>
